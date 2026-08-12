@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { Navbar } from "@/components/navigation/navbar";
+import { EditorialSidebar } from "@/components/navigation/editorial-sidebar";
+import { SkipNav } from "@/components/ui/skip-nav";
+import { SystemThemeSync } from "@/components/theme/system-theme-sync";
+import { CursorLayer } from "@/components/effects/cursor-layer";
+import { META } from "@/lib/content";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: `${META.name} — ${META.title}`,
+  description: META.bio,
+  keywords: ["software engineer", "ML engineer", "Java", "Python", "portfolio", "India"],
+  authors: [{ name: META.name }],
+  openGraph: {
+    title: `${META.name} — ${META.title}`,
+    description: META.bio,
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" style={{ scrollBehavior: "smooth" }}>
+      <body className={inter.variable} style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
+        <SystemThemeSync />
+        <CursorLayer />
+        <SkipNav />
+        <Navbar />
+        <div className="editorial-shell">
+          <EditorialSidebar />
+          <main id="main-content" className="editorial-main">
+            {children}
+          </main>
+        </div>
+      </body>
+    </html>
+  );
+}
