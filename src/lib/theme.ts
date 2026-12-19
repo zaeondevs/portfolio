@@ -26,7 +26,13 @@ export const THEME_STORAGE_KEY = "theme";
 export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export function setTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  /* Pause every CSS transition for the switch, so all surfaces (page, header,
+     cards, borders) change in the same frame instead of fading at different speeds */
+  root.classList.add("theme-switching");
+  root.dataset.theme = theme;
+  void root.offsetHeight; // apply the new colours while transitions are off
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { fadeUp, viewportConfig } from "@/lib/animations";
+import { fadeUp } from "@/lib/animations";
 
 interface MotionSectionProps {
   children: React.ReactNode;

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { WRITING_TAKES, META } from "@/lib/content";
-import { TAKES } from "@/lib/takes";
+import { META } from "@/lib/content";
+import { getVisibleTakes } from "@/lib/takes-visibility";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { ReaderSettings } from "@/components/ui/reader-settings";
 
-export function generateStaticParams() {
-  return WRITING_TAKES.map((take) => ({ slug: take.slug }));
+export async function generateStaticParams() {
+  return (await getVisibleTakes()).map((take) => ({ slug: take.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +16,7 @@ export async function generateMetadata({
   readonly params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const take = WRITING_TAKES.find((item) => item.slug === slug);
+  const take = (await getVisibleTakes()).find((item) => item.slug === slug);
   return take ? { title: `${take.title} — ${META.name}`, description: take.excerpt } : {};
 }
 
@@ -26,13 +26,15 @@ export default async function TakeDetailPage({
   readonly params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const take = WRITING_TAKES.find((item) => item.slug === slug);
+  /* Hidden posts (switched off in the admin panel) 404 like missing ones */
+  const takes = await getVisibleTakes();
+  const take = takes.find((item) => item.slug === slug);
 
   if (!take) notFound();
 
-  const position = TAKES.findIndex((item) => item.slug === slug);
-  const newer = TAKES[position - 1];
-  const older = TAKES[position + 1];
+  const position = takes.findIndex((item) => item.slug === slug);
+  const newer = takes[position - 1];
+  const older = takes[position + 1];
 
   return (
     <section style={{ padding: "7.5rem 0 5rem" }}>
@@ -104,7 +106,7 @@ export default async function TakeDetailPage({
 
         <div style={{ marginTop: "2rem", textAlign: "center" }}>
           <Link href="/takes" className="more-link">
-            All writings ({TAKES.length})
+            All writings ({takes.length})
           </Link>
         </div>
       </div>

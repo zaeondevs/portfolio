@@ -51,7 +51,10 @@ function useActiveSection(enabled: boolean) {
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  /* The menu remembers the page it was opened on, so navigating closes it */
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const menuOpen = menuPath === pathname;
+  const setMenuOpen = (open: boolean) => setMenuPath(open ? pathname : null);
   const isHome = pathname === "/";
   const onTakes = pathname === "/takes" || pathname.startsWith("/takes/");
   const activeSection = useActiveSection(isHome);
@@ -63,41 +66,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* Close mobile menu on route change */
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
   return (
     <>
       {/* Slide-in is pure CSS so the bar is visible even if JavaScript fails to load */}
-      <header
-        className="navbar-enter"
-        style={{
-          position: "fixed",
-          top: scrolled ? "12px" : "0px",
-          left: scrolled ? "12px" : "0px",
-          right: scrolled ? "12px" : "0px",
-          zIndex: 100,
-          transition: "all 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-          background: scrolled ? "var(--glass-bg)" : "transparent",
-          backdropFilter: scrolled ? "blur(16px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
-          border: scrolled ? "0.5px solid var(--glass-border)" : "0.5px solid transparent",
-          borderRadius: scrolled ? "14px" : "0px",
-          boxShadow: scrolled ? "0 4px 30px rgba(0, 0, 0, 0.03)" : "none",
-        }}
-      >
-        <div
-          className="container-wide"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: scrolled ? "56px" : "64px",
-            transition: "height 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-          }}
-        >
+      {/* Desktop: floats as a rounded glass bar once scrolled. Mobile: always flush to the top edge (see .site-header in globals.css) */}
+      <header className="site-header navbar-enter" data-scrolled={scrolled || menuOpen ? "true" : "false"}>
+        <div className="container-wide site-header__inner">
           {/* Logo / name */}
           <Link
             href="/"
@@ -200,13 +174,13 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
             style={{
               position: "fixed",
-              top: scrolled ? "76px" : "64px",
-              left: scrolled ? "12px" : "0px",
-              right: scrolled ? "12px" : "0px",
+              /* sits directly under the flush mobile header */
+              top: "calc(var(--header-h) + env(safe-area-inset-top, 0px))",
+              left: 0,
+              right: 0,
               zIndex: 99,
               background: "var(--bg-primary)",
-              border: "0.5px solid var(--border-default)",
-              borderRadius: scrolled ? "14px" : "0px",
+              borderBottom: "0.5px solid var(--border-default)",
               padding: "1.5rem",
               display: "flex",
               flexDirection: "column",

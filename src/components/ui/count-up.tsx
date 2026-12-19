@@ -17,13 +17,10 @@ export function CountUp({ end, suffix = "", duration = 1200 }: CountUpProps) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
-    if (shouldReduce) {
-      setValue(end);
-      return;
-    }
+    if (!isInView || shouldReduce) return;
 
     let startTime: number | null = null;
+    let frame = 0;
     const start = 0;
 
     const step = (timestamp: number) => {
@@ -33,15 +30,16 @@ export function CountUp({ end, suffix = "", duration = 1200 }: CountUpProps) {
       /* easeOutQuart */
       const eased = 1 - Math.pow(1 - progress, 4);
       setValue(Math.floor(start + (end - start) * eased));
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) frame = requestAnimationFrame(step);
     };
 
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
   }, [isInView, end, duration, shouldReduce]);
 
   return (
     <span ref={ref}>
-      {value}
+      {shouldReduce ? end : value}
       {suffix}
     </span>
   );

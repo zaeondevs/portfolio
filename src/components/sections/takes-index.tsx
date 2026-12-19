@@ -1,22 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { TAKES, TAKE_TAGS } from "@/lib/takes";
+import type { WritingTake } from "@/lib/content";
 import { TakeCard } from "@/components/ui/take-card";
 
-type Filter = "all" | (typeof TAKE_TAGS)[number];
+type Filter = "all" | WritingTake["tag"];
 
 /* Full list of posts with a topic filter */
-export function TakesIndex() {
+/* Receives only the posts that are switched on in the admin panel */
+export function TakesIndex({ takes }: { takes: WritingTake[] }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const posts = filter === "all" ? TAKES : TAKES.filter((t) => t.tag === filter);
-  const filters: Filter[] = ["all", ...TAKE_TAGS];
+  const posts = filter === "all" ? takes : takes.filter((t) => t.tag === filter);
+  const filters: Filter[] = ["all", ...Array.from(new Set(takes.map((t) => t.tag)))];
 
   return (
     <>
       <div className="takes-filters" role="group" aria-label="Filter posts by topic">
         {filters.map((f) => {
-          const count = f === "all" ? TAKES.length : TAKES.filter((t) => t.tag === f).length;
+          const count = f === "all" ? takes.length : takes.filter((t) => t.tag === f).length;
           return (
             <button
               key={f}

@@ -22,7 +22,7 @@ export default async function CompanyDetailPage({
       <div className="container-narrow section-content">
         {/* Back Link */}
         <Link
-          href="/experience"
+          href="/#experience"
           style={{
             textDecoration: "none",
             fontSize: "0.82rem",

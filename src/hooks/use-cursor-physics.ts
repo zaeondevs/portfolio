@@ -22,7 +22,8 @@ const FRAME_MS = 16;
 /* Smoothed cursor state with velocity and lightweight trail points */
 export function useCursorPhysics(): CursorPhysicsState {
   const shouldReduce = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
+  /* CursorLayer only mounts this on devices with a real mouse */
+  const enabled = !shouldReduce;
   const [state, setState] = useState<CursorPhysicsState>({
     x: 0,
     y: 0,
@@ -40,11 +41,6 @@ export function useCursorPhysics(): CursorPhysicsState {
   const maxPointsRef = useRef(14);
 
   const interpolation = useMemo(() => (shouldReduce ? 1 : 0.18), [shouldReduce]);
-
-  useEffect(() => {
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    setEnabled(!coarse && !shouldReduce);
-  }, [shouldReduce]);
 
   useEffect(() => {
     const setMaxPoints = () => {

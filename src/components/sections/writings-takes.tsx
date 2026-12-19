@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TAKES, HOME_TAKES_LIMIT } from "@/lib/takes";
+import { HOME_TAKES_LIMIT } from "@/lib/takes";
+import { getVisibleTakes } from "@/lib/takes-visibility";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { TakeCard } from "@/components/ui/take-card";
 
-export function WritingsTakes() {
+export async function WritingsTakes() {
+  const takes = await getVisibleTakes();
   return (
     <section id="takes" style={{ padding: "6rem 0" }} aria-label="Writings and takes">
       <div className="container-wide section-content">
@@ -36,7 +38,7 @@ export function WritingsTakes() {
         </div>
 
         <ol className="takes-list">
-          {TAKES.slice(0, HOME_TAKES_LIMIT).map((take) => (
+          {takes.slice(0, HOME_TAKES_LIMIT).map((take) => (
             <li key={take.slug}>
               <TakeCard take={take} />
             </li>
@@ -45,7 +47,7 @@ export function WritingsTakes() {
 
         <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "flex-end" }}>
           <Link href="/takes" className="more-link">
-            View all writings ({TAKES.length}) <ArrowRight size={14} aria-hidden />
+            View all writings ({takes.length}) <ArrowRight size={14} aria-hidden />
           </Link>
         </div>
       </div>

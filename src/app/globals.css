@@ -6,9 +6,10 @@
 :root,
 html[data-theme="light"] {
   /* Base surfaces */
+  /* Light mode is pure white: cards sit on white and are separated by their border only */
   --bg-primary: #ffffff;
-  --bg-secondary: #fafafa;
-  --bg-tertiary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f7f7f7;
   --bg-inverse: #0a0a0a;
 
   /* Text */
@@ -37,10 +38,10 @@ html[data-theme="light"] {
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Cinematic texture tokens */
-  --grain-opacity: 0.045;
-  --glass-bg: rgba(255, 255, 255, 0.75);
+  --grain-opacity: 0;
+  --glass-bg: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(0, 0, 0, 0.06);
-  --glow-soft: rgba(0, 0, 0, 0.08);
+  --glow-soft: rgba(0, 0, 0, 0);
   --glow-edge: rgba(255, 255, 255, 0.7);
 }
 
@@ -133,9 +134,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+  /* No colour fade on theme switch: a fading page behind instantly-switching
+     cards showed a grey in-between state. Themes now switch in one frame. */
 }
 
 /* ============================================================
@@ -465,7 +465,7 @@ h1, h2, h3, h4, h5, h6 {
 .editorial-mobile-nav {
   min-width: 0;
   position: sticky;
-  top: 64px;
+  top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   z-index: 80;
   background: var(--bg-primary);
   border-bottom: 0.5px solid var(--border-subtle);
@@ -692,7 +692,6 @@ section[id] {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 .takes-filter:hover {
   color: var(--text-primary);
@@ -721,12 +720,8 @@ section[id] {
   border: 1px solid var(--border-default);
   background: var(--bg-secondary);
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.takes-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
+/* No hover effect at all on post cards (by request) */
 .takes-card__meta {
   display: flex;
   flex-wrap: wrap;
@@ -782,7 +777,6 @@ section[id] {
   border-radius: 12px;
   border: 1px solid var(--border-default);
   text-decoration: none;
-  transition: border-color 0.2s ease;
 }
 .post-pager__link:hover {
   border-color: var(--border-strong);
@@ -1212,4 +1206,177 @@ section[id] {
 a[aria-disabled="true"] {
   cursor: default;
   opacity: 0.45;
+}
+
+/* ============================================================
+   SITE HEADER
+   Desktop (>=1100px): transparent at the top, floats as a rounded
+   glass bar once scrolled. Below 1100px it stays flush with the top
+   edge and full width, so no page content shows above it.
+   ============================================================ */
+:root {
+  --header-h: 64px;
+}
+@media (max-width: 767px) {
+  :root {
+    --header-h: 56px;
+  }
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  border: 0.5px solid transparent;
+  transition:
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    border-radius 0.4s ease;
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1100px) {
+  .site-header[data-scrolled="true"] {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--glass-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  }
+  .site-header[data-scrolled="true"] .site-header__inner {
+    height: 56px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--bg-primary);
+    border-width: 0 0 0.5px;
+    border-bottom-color: var(--border-subtle);
+  }
+}
+
+/* Each theme declares its own colour scheme. "only light" stops mobile
+   browsers (Chrome/Edge/Samsung "dark mode for web pages") from force-darkening
+   the light theme; it also themes native form controls and scrollbars. */
+html[data-theme="light"] {
+  color-scheme: only light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+.admin-login {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 360px;
+}
+.admin-input {
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 0.5px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+.admin-input:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+.admin-login .nav-cta {
+  align-self: flex-start;
+  cursor: pointer;
+}
+.admin-error {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 0.5px solid var(--border-default);
+}
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 0.5px solid var(--border-default);
+}
+.admin-row[data-hidden="true"] .admin-row__title {
+  color: var(--text-faint);
+}
+.admin-row__title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.admin-row__meta {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.admin-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  border: 0.5px solid var(--border-strong);
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.admin-switch[aria-checked="true"] {
+  background: var(--text-primary);
+}
+.admin-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.admin-switch[aria-checked="true"] .admin-switch__knob {
+  transform: translateX(20px);
+  background: var(--bg-primary);
+}
+.admin-switch:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Theme switch: everything changes colour in the same frame (see setTheme).
+   The bulb is excluded so its own on/off animation still plays. */
+html.theme-switching *:not(.theme-toggle):not(.theme-toggle *),
+html.theme-switching *:not(.theme-toggle *)::before,
+html.theme-switching *:not(.theme-toggle *)::after {
+  transition: none !important;
 }

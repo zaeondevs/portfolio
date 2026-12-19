@@ -20,7 +20,7 @@ export function Approach() {
         </p>
         <AnimatedHeading
           as="h2"
-          text="Approach."
+          text="Approach"
           style={{
             fontSize: "clamp(2rem, 4.2vw, 3rem)",
             letterSpacing: "-0.03em",

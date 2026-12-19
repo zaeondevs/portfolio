@@ -20,7 +20,7 @@ export function Trajectory() {
         </p>
         <AnimatedHeading
           as="h2"
-          text="Trajectory."
+          text="Trajectory"
           style={{
             fontSize: "clamp(2rem, 4.2vw, 3rem)",
             letterSpacing: "-0.03em",

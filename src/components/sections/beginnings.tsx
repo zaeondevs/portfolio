@@ -20,7 +20,7 @@ export function Beginnings() {
         </p>
         <AnimatedHeading
           as="h2"
-          text="Beginnings."
+          text="Beginnings"
           style={{
             fontSize: "clamp(2rem, 4.2vw, 3rem)",
             letterSpacing: "-0.03em",

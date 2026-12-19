@@ -50,7 +50,7 @@ export function ContactSection() {
         </p>
         <AnimatedHeading
           as="h2"
-          text="Contact."
+          text="Contact"
           style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)", letterSpacing: "-0.03em", fontWeight: 800 }}
         />
         <p style={{ marginTop: "0.7rem", color: "var(--text-muted)", lineHeight: 1.7, maxWidth: "620px" }}>

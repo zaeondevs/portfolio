@@ -25,29 +25,43 @@ export function EditorialSidebar() {
   useEffect(() => {
     if (pathname !== "/") return;
 
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -60% 0px",
-      threshold: 0,
-    };
+    /*
+     * Active = the last section whose top has passed 35% of the viewport.
+     * Short sections at the end (Contact) can never scroll that far, so
+     * reaching the bottom of the page always selects the last section.
+     */
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+      const sections = editorialLinks
+        .map((link) => document.getElementById(link.id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (sections.length === 0) return;
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+      let current = sections[0].id;
+      if (atBottom) {
+        current = sections[sections.length - 1].id;
+      } else {
+        const line = window.innerHeight * 0.35;
+        for (const el of sections) {
+          if (el.getBoundingClientRect().top <= line) current = el.id;
         }
-      });
+      }
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-    editorialLinks.forEach((link) => {
-      const el = document.getElementById(link.id);
-      if (el) observer.observe(el);
-    });
-
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 

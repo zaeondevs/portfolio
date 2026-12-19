@@ -3,13 +3,15 @@ import Link from "next/link";
 import { META } from "@/lib/content";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { TakesIndex } from "@/components/sections/takes-index";
+import { getVisibleTakes } from "@/lib/takes-visibility";
 
 export const metadata: Metadata = {
   title: `Writings & Takes — ${META.name}`,
   description: "Field notes on systems, engineering decisions, and product execution.",
 };
 
-export default function TakesPage() {
+export default async function TakesPage() {
+  const takes = await getVisibleTakes();
   return (
     <section style={{ padding: "7.5rem 0 5rem" }}>
       <div className="container-narrow section-content">
@@ -34,7 +36,7 @@ export default function TakesPage() {
           </p>
         </header>
 
-        <TakesIndex />
+        <TakesIndex takes={takes} />
       </div>
     </section>
   );

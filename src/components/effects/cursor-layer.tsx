@@ -1,14 +1,32 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { useCursorPhysics } from "@/hooks/use-cursor-physics";
 
-/* Global cinematic cursor visuals with velocity-reactive blobs and trails */
+/* Only devices with a real mouse get the cursor effect. On touch screens there is
+   no pointer, so the glow would sit stuck over the page (very visible in light mode). */
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
+function subscribePointer(onChange: () => void) {
+  const media = window.matchMedia(FINE_POINTER);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
 export function CursorLayer() {
   const shouldReduce = useReducedMotion();
-  const { x, y, velocity, points } = useCursorPhysics();
+  const hasMouse = useSyncExternalStore(
+    subscribePointer,
+    () => window.matchMedia(FINE_POINTER).matches,
+    () => false,
+  );
+  if (shouldReduce || !hasMouse) return null;
+  return <CursorVisuals />;
+}
 
-  if (shouldReduce) return null;
+/* Global cinematic cursor visuals with velocity-reactive blobs and trails */
+function CursorVisuals() {
+  const { x, y, velocity, points } = useCursorPhysics();
 
   const springX = useSpring(x, { stiffness: 190, damping: 24 });
   const springY = useSpring(y, { stiffness: 190, damping: 24 });
@@ -30,6 +48,9 @@ export function CursorLayer() {
         inset: 0,
         pointerEvents: "none",
         zIndex: 45,
+        /* hidden until the mouse first moves, so it never parks in the top-left corner */
+        opacity: x === 0 && y === 0 ? 0 : 1,
+        transition: "opacity 0.3s ease",
       }}
     >
       <motion.div

@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/navbar";
 import { EditorialSidebar } from "@/components/navigation/editorial-sidebar";
 import { SkipNav } from "@/components/ui/skip-nav";
 import { SystemThemeSync } from "@/components/theme/system-theme-sync";
-import { CursorLayer } from "@/components/effects/cursor-layer";
 import { META } from "@/lib/content";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -28,6 +27,17 @@ export const metadata: Metadata = {
   },
 };
 
+/* Tells mobile browsers the site ships its own light and dark themes, so their
+   automatic "dark mode for websites" never repaints the light theme. */
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,7 +51,6 @@ export default function RootLayout({
       </head>
       <body className={inter.variable} style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
         <SystemThemeSync />
-        <CursorLayer />
         <SkipNav />
         <Navbar />
         <div className="editorial-shell">
