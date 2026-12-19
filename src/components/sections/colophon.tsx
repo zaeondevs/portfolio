@@ -4,10 +4,7 @@ import { AnimatedHeading } from "@/components/ui/animated-heading";
 
 export function Colophon() {
   return (
-    <section id="colophon" className="section-with-numeral" style={{ padding: "6rem 0" }}>
-      <span className="section-numeral" aria-hidden>
-        08
-      </span>
+    <section id="colophon" style={{ padding: "6rem 0" }}>
       <div className="container-wide section-content">
         <p
           style={{
@@ -19,7 +16,7 @@ export function Colophon() {
             fontFamily: "var(--font-mono)",
           }}
         >
-          08 / CRAFT
+          CRAFT
         </p>
         <AnimatedHeading
           as="h2"

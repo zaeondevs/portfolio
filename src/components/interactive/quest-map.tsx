@@ -42,10 +42,7 @@ export function QuestMap() {
   const game = useGameState(checkpoints.length);
 
   return (
-    <section className="section-with-numeral" aria-label="Quest map" style={{ padding: "4rem 0 6rem" }}>
-      <span className="section-numeral" aria-hidden>
-        02
-      </span>
+    <section aria-label="Quest map" style={{ padding: "4rem 0 6rem" }}>
       <div className="container-wide section-content">
         <div style={{ marginBottom: "2rem" }}>
           <p
@@ -58,7 +55,7 @@ export function QuestMap() {
               fontFamily: "var(--font-mono)",
             }}
           >
-            01 / NAVIGATION MAP
+            NAVIGATION MAP
           </p>
           <AnimatedHeading
             as="h2"

@@ -66,7 +66,7 @@ export function ProfessionalTimeline() {
             Experience & Education
           </h2>
           <p style={{ color: "var(--text-muted)", marginTop: "0.5rem", maxWidth: "480px", lineHeight: 1.6 }}>
-            7+ years across enterprise, startup, and research — always building something real.
+            6+ years across healthcare, life sciences, PropTech and InsurTech — always building something real.
           </p>
         </motion.div>
 

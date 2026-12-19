@@ -10,15 +10,29 @@ export interface EducationEntry {
   location: string;
   period: string;
   note?: string;
+  points: string[];
+}
+
+export interface ClientEngagement {
+  name: string;
+  period: string;
+  role: string;
+  points: string[];
 }
 
 export interface CareerEntry {
   role: string;
   company: string;
   period: string;
-  type: "full-time" | "startup" | "current";
+  type: "full-time" | "startup" | "current" | "break";
   highlights: string[];
+  clients?: ClientEngagement[];
   tech: string[];
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export interface Project {
@@ -46,80 +60,174 @@ export interface WritingTake {
 }
 
 export const META = {
-  name: "Arpit",
-  title: "Software Engineer & Builder",
-  tagline: "7+ years engineering across ML, Java, Python & product.",
-  bio: "I build software at scale — from ML pipelines at TCS to full-stack systems at startups. Currently exploring where AI meets product at Zinnia, and shipping side projects that compound over time.",
+  name: "Harsh Pal",
+  title: "AI Based Software Engineer & Builder",
+  tagline: "6+ years building Java Spring Boot microservices, event-driven systems & cloud backends.",
+  bio: "Senior Software Engineer building Java Spring Boot microservices and event-driven systems with Kafka. Delivered for Humana, Eli Lilly and TCS Research at TCS, built financial data APIs at Archer, and now architect greenfield microservices at Zinnia — while building personal AI tools on the side.",
   location: "India",
-  email: "your@email.com",
-  github: "https://github.com/yourusername",
-  linkedin: "https://linkedin.com/in/yourusername",
+  email: "dev.harshpal@gmail.com",
+  github: "https://github.com/zaeondevs",
+  linkedin: "https://www.linkedin.com/in/dev-harshpal/",
   twitter: "https://twitter.com/yourusername",
 };
 
+/* Full skills list, grouped exactly as on the resume */
+export const SKILL_GROUPS: SkillGroup[] = [
+  { label: "Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "HTML/CSS"] },
+  {
+    label: "Libraries & Frameworks",
+    items: ["Spring Boot", "Spring Data JPA", "React.js", "Hibernate", "GraphQL", "JUnit", "Mockito"],
+  },
+  {
+    label: "Tools & Platforms",
+    items: ["Git", "Docker", "Jenkins", "Postman", "Kafka", "Terraform", "ELK Stack"],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: ["AWS (EC2, S3, Lambda)", "Azure (Active Directory, Logic Apps)", "Azure DevOps", "CI/CD"],
+  },
+  {
+    label: "Databases",
+    items: ["PostgreSQL", "MongoDB", "MySQL", "MS SQL Server", "Redis (Caching)"],
+  },
+  { label: "AI Coding Assistants", items: ["Cursor AI", "Claude Code", "Antigravity"] },
+  {
+    label: "Core & Architecture Concepts",
+    items: [
+      "Microservices",
+      "Distributed Systems",
+      "Event-Driven Architecture (EDA)",
+      "Domain-Driven Design (DDD)",
+      "REST/GraphQL",
+      "OOP",
+      "High Availability",
+    ],
+  },
+  {
+    label: "Testing & Reliability Engineering",
+    items: ["Test-Driven Development (TDD)", "JUnit 5", "Mockito", "SonarQube", "Jacoco"],
+  },
+  {
+    label: "Agile & Leadership",
+    items: ["Cross-functional Mentorship", "Code Reviews", "Pair Programming", "Sprint Planning"],
+  },
+];
+
+/* Short skill lists used for tags in the hero and other compact spots */
 export const SKILLS = {
-  languages: ["Python", "Java", "TypeScript", "Go", ".NET/C#"],
-  frameworks: ["Spring Boot", "FastAPI", "Next.js", "Selenium"],
-  data: ["ML / PyTorch", "Polars", "TimescaleDB", "PostgreSQL", "MongoDB", "Redis"],
-  infra: ["Docker", "Apache Airflow", "Grafana", "Linux / WSL2"],
-  tools: ["Git", "IntelliJ", "VS Code", "Cursor"],
+  languages: ["Java", "Python", "JavaScript", "TypeScript", "HTML/CSS"],
+  frameworks: ["Spring Boot", "Spring Data JPA", "React.js", "Hibernate", "GraphQL", "JUnit", "Mockito"],
+  data: ["PostgreSQL", "MongoDB", "MySQL", "MS SQL Server", "Redis"],
+  infra: ["Docker", "Kafka", "Terraform", "Jenkins", "AWS", "Azure", "Azure DevOps", "CI/CD", "ELK Stack"],
+  tools: ["Git", "Postman", "SonarQube", "Jacoco", "Cursor AI", "Claude Code", "Antigravity"],
 };
 
 export const EDUCATION: EducationEntry[] = [
   {
     degree: "MCA",
     field: "Master of Computer Applications",
-    institution: "Dr. APJ Abdul Kalam Technical University",
+    institution: "Dr. A.P.J. Abdul Kalam Technical University",
     location: "Lucknow, Uttar Pradesh",
-    period: "2020 – 2022",
-    note: "Completed while working full-time — discipline over comfort.",
+    period: "Aug 2020 – Sep 2022",
+    points: [
+      "CGPA: 8.2/10.0",
+      "Concentrations: Cloud Computing, Web Development",
+      "Coursework: Advanced Software Engineering, Cloud Architectures, Web Technologies, Database Systems, Data Structures & Algorithms",
+    ],
   },
   {
     degree: "BCA",
     field: "Bachelor of Computer Applications",
-    institution: "C.C.S. University",
+    institution: "Chaudhary Charan Singh University",
     location: "Meerut, Uttar Pradesh",
-    period: "2015 – 2018",
+    period: "Aug 2015 – Jun 2018",
+    points: [
+      "Concentrations: Computer Science",
+      "Coursework: Object-Oriented Programming, Computer Organization, Database Systems, Computer Networks, Operating Systems",
+    ],
   },
 ];
 
 export const CAREER: CareerEntry[] = [
   {
-    role: "Software Engineer",
-    company: "Zinnia",
-    period: "2023 – Present",
+    role: "Senior Software Engineer",
+    company: "Zinnia (via Steeprise Infotech)",
+    period: "Sep 2025 – Present",
     type: "current",
     highlights: [
-      "Building and maintaining Java-based insurance domain applications",
-      "Python scripting for data processing and automation",
+      "Architected and delivered greenfield enterprise-scale microservices with Java Spring Boot and MongoDB, across the full SDLC",
+      "Designed event-driven architectures on Apache Kafka for high-throughput, fault-tolerant real-time data streaming",
+      "Completed and optimized two partially built legacy backend applications, reducing technical debt",
       "Migrating Go and .NET applications to Java — full lifecycle ownership",
+      "Python scripting for data processing and automation",
     ],
-    tech: ["Java", "Python", "Spring Boot", ".NET migration", "Go"],
+    tech: ["Java", "Spring Boot", "MongoDB", "Kafka", "Python", "Go / .NET migration"],
   },
   {
-    role: "Generalist Software Engineer",
-    company: "Archer (Startup)",
-    period: "2021 – 2023",
-    type: "startup",
-    highlights: [
-      "One of 5 engineers in the entire tech team — wore every hat",
-      "Owned development, design decisions, and deployment end-to-end",
-      "Built Java backend services and Selenium/Python scraping pipelines",
-      "Contributed to product direction in a fast-moving, resource-lean environment",
-    ],
-    tech: ["Java", "Python", "Selenium", "Web Scraping", "Full-stack"],
-  },
-  {
-    role: "Software Engineer",
-    company: "Tata Consultancy Services (TCS)",
-    period: "2018 – 2021",
+    role: "Senior Software Engineer",
+    company: "Archer (via Steeprise Infotech)",
+    period: "Sep 2024 – Aug 2025",
     type: "full-time",
     highlights: [
-      "2 years in ML Research & Automation using Python",
-      "Built automation frameworks reducing manual testing effort significantly",
-      "2.6 years on large-scale Java enterprise project delivery",
+      "One of 5 engineers in the entire tech team",
+      "Built REST APIs with Spring Boot and Spring Data JPA for automated financial data extraction and large-scale file processing with Apache POI",
+      "Built email-parsing automation combining Selenium and OpenAI ChatGPT models, cutting processing times",
+      "Tuned PostgreSQL queries and transaction management to reduce API latency",
+      "Deployed and ran the application infrastructure on Azure",
     ],
-    tech: ["Python", "ML", "Java", "Automation", "Enterprise Systems"],
+    tech: ["Java", "Spring Boot", "Spring Data JPA", "Apache POI", "Selenium", "OpenAI", "PostgreSQL", "Azure"],
+  },
+  {
+    role: "Planned Career Break",
+    company: "Sabbatical & family time",
+    period: "Jan 2023 – Aug 2024",
+    type: "break",
+    highlights: [
+      "Took a planned break to focus on family matters",
+      "Kept skills current by studying Agentic AI, cloud infrastructure and modern architecture patterns",
+    ],
+    tech: ["Agentic AI", "Cloud", "Architecture patterns"],
+  },
+  {
+    role: "Junior → Senior Software Developer",
+    company: "Tata Consultancy Services (TCS)",
+    period: "Jul 2018 – Dec 2022",
+    type: "full-time",
+    highlights: [],
+    clients: [
+      {
+        name: "Humana Inc.",
+        period: "May 2020 – Dec 2022",
+        role: "Software Developer → Senior Software Developer",
+        points: [
+          "Led the migration of legacy monolithic architectures to highly scalable Spring Boot microservices",
+          "Engineered hybrid database integrations spanning relational SQL and NoSQL (MongoDB), depending on each microservice's needs",
+          "Designed event-driven messaging architectures on Apache Kafka for high-throughput, asynchronous data streaming",
+          "Containerized core application services with Docker and orchestrated automated deployments on Google Cloud Platform (GCP)",
+        ],
+      },
+      {
+        name: "Eli Lilly",
+        period: "Jul 2019 – May 2020",
+        role: "Junior Software Developer",
+        points: [
+          "Contributed to critical life sciences applications using a full-stack approach with Java, Spring Boot, React and Python",
+          "Configured real-time system monitoring and health tracking by customizing Spring Boot Actuator, decreasing incident mean time to resolution",
+          "Collaborated closely with cross-functional Agile teams to deliver features, participating heavily in code reviews and TDD",
+        ],
+      },
+      {
+        name: "TCS Research",
+        period: "Jul 2018 – Jun 2019",
+        role: "Junior Software Developer",
+        points: [
+          "Contributed to critical life sciences applications using a full-stack approach with Java, Spring Boot, React and Python",
+          "Used neural networks (YOLOv3 model) to build an AI-based web application that makes recruitment quicker for TCS HR personnel",
+          "Developed an AI-based assessment system that advises trainers which technology to give each trainee for the best performance",
+        ],
+      },
+    ],
+    tech: ["Java", "Spring Boot", "Kafka", "MongoDB", "Docker", "GCP", "React", "Python", "YOLOv3"],
   },
 ];
 

@@ -1,15 +1,25 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSystemTheme } from "@/hooks/use-system-theme";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 
-/* Applies system theme to root data attribute for token switching */
+/* Follows live OS theme changes until the visitor picks a theme with the toggle */
 export function SystemThemeSync() {
-  const theme = useSystemTheme();
-
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const listener = (event: MediaQueryListEvent) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch {
+        /* storage blocked */
+      }
+      if (saved === "light" || saved === "dark") return;
+      document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+    };
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, []);
 
   return null;
 }

@@ -10,10 +10,12 @@ const editorialLinks = [
   { href: "/#trajectory", label: "Trajectory", index: "03", id: "trajectory" },
   { href: "/#approach", label: "Approach", index: "04", id: "approach" },
   { href: "/#experience", label: "Experience", index: "05", id: "experience" },
-  { href: "/#projects", label: "Projects", index: "06", id: "projects" },
-  { href: "/#takes", label: "Takes", index: "07", id: "takes" },
-  { href: "/#colophon", label: "Colophon", index: "08", id: "colophon" },
-  { href: "/#contact", label: "Contact", index: "09", id: "contact" },
+  { href: "/#education", label: "Education", index: "06", id: "education" },
+  { href: "/#skills", label: "Skills", index: "07", id: "skills" },
+  { href: "/#projects", label: "Projects", index: "08", id: "projects" },
+  { href: "/#takes", label: "Takes", index: "09", id: "takes" },
+  { href: "/#colophon", label: "Colophon", index: "10", id: "colophon" },
+  { href: "/#contact", label: "Contact", index: "11", id: "contact" },
 ];
 
 export function EditorialSidebar() {
@@ -48,6 +50,9 @@ export function EditorialSidebar() {
       observer.disconnect();
     };
   }, [pathname]);
+
+  /* Section navigation belongs to the home (resume) page only */
+  if (pathname !== "/") return null;
 
   return (
     <>

@@ -7,10 +7,10 @@ import { staggerContainer, bounceIn } from "@/lib/animations";
 import { GlassPanel } from "@/components/effects/glass-panel";
 
 const STATS = [
-  { value: 7, suffix: "+", label: "Years of experience" },
+  { value: 6, suffix: "+", label: "Years of experience" },
   { value: 3, suffix: "", label: "Companies contributed to" },
   { value: 5, suffix: "", label: "Core languages mastered" },
-  { value: 2, suffix: "", label: "Degrees earned (while working)" },
+  { value: 2, suffix: "", label: "Degrees earned (BCA, MCA)" },
 ];
 
 export function StatsStrip() {

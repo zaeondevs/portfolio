@@ -20,184 +20,189 @@ export interface CompanyDetail {
 export const COMPANY_DETAILS: CompanyDetail[] = [
   {
     slug: "zinnia",
-    name: "Zinnia",
-    role: "Software Engineer",
-    period: "2023 – Present",
-    summary: "Building and maintaining Java-based insurance domain applications, Python scripting for data processing, and owning full lifecycle migrations.",
+    name: "Zinnia (via Steeprise Infotech)",
+    role: "Senior Software Engineer",
+    period: "Sep 2025 – Present",
+    summary:
+      "Building backend platforms in InsurTech and life insurance, turning legacy life insurance and annuity capabilities into scalable digital services.",
     projects: [
       {
-        title: "Insurance Domain Core Engine",
-        role: "Lead Java Developer",
-        period: "2023 – Present",
-        problem: "Insurance workflow processing was bottlenecked by legacy database access patterns and synchronous execution blocks.",
+        title: "Greenfield Enterprise Microservices",
+        role: "Senior Software Engineer",
+        period: "Sep 2025 – Present",
+        problem: "New enterprise-scale capabilities needed to be built from scratch as independent, scalable services.",
         approach: [
-          "Refactored Spring Boot database layer to utilize optimized connection pooling and async processing.",
-          "Implemented robust multi-threading patterns to process high-volume insurance transactions concurrently.",
-          "Designed clean, domain-driven API endpoints to decouple core business logic from presentation layers."
+          "Architected and delivered microservices from scratch using Java Spring Boot and MongoDB.",
+          "Drove the full software development lifecycle, from design through delivery.",
         ],
         outcomes: [
-          "Reduced transaction processing latency by 35%.",
-          "Improved database throughput under peak loads by 50% without increasing resource costs.",
-          "Delivered highly maintainable, type-safe API contracts for downstream consumers."
+          "Delivered greenfield, enterprise-scale microservices into production.",
         ],
-        stack: ["Java", "Spring Boot", "PostgreSQL", "REST APIs", "Multi-threading"]
+        stack: ["Java", "Spring Boot", "MongoDB", "Microservices"],
       },
       {
-        title: "Go & .NET Migration Pipeline",
-        role: "Migration Architect",
-        period: "2023 – 2024",
-        problem: "Maintaining separate Go and .NET microservices led to fragmented deployment pipelines and high developer cognitive load.",
+        title: "Event-Driven Data Streaming",
+        role: "Senior Software Engineer",
+        period: "Sep 2025 – Present",
+        problem: "Real-time processing needed high-throughput, fault-tolerant data movement between services.",
         approach: [
-          "Mapped all endpoints, data models, and business logic from Go and .NET services to Java equivalents.",
-          "Built automated migration scripts to validate data schema consistency during translation.",
-          "Established zero-downtime blue-green deployment strategies for the newly migrated Java services."
+          "Designed and implemented event-driven architectures on Apache Kafka.",
         ],
         outcomes: [
-          "Successfully migrated 100% of target Go and .NET services to a unified Java architecture.",
-          "Unified deployment pipelines, reducing infrastructure maintenance overhead by 40%.",
-          "Improved team velocity as all engineers could now contribute to a single, cohesive codebase."
+          "Enabled high-throughput, fault-tolerant data streaming for real-time processing.",
         ],
-        stack: ["Java", "Go", ".NET", "Spring Boot", "Docker", "CI/CD"]
+        stack: ["Apache Kafka", "Java", "Spring Boot", "Event-Driven Architecture"],
       },
       {
-        title: "High-Throughput Python Data Processors",
-        role: "Python Scripting Specialist",
-        period: "2024",
-        problem: "Large-scale daily data ingestion files required manual verification and slow, sequential processing.",
+        title: "Legacy Backend Completion",
+        role: "Senior Software Engineer",
+        period: "Sep 2025 – Present",
+        problem: "Two backend applications had been left partially developed.",
         approach: [
-          "Developed optimized Python scripts using Polars for ultra-fast, memory-efficient data manipulation.",
-          "Integrated automated schema validation checks to reject malformed records before ingestion.",
-          "Scheduled and orchestrated processing workflows using lightweight cron and background workers."
+          "Led the completion and optimization of both legacy backend applications.",
         ],
         outcomes: [
-          "Replaced manual verification with 100% automated validation pipelines.",
-          "Sped up daily ingestion processing times from hours to minutes.",
-          "Eliminated data corruption issues in downstream databases."
+          "Reduced technical debt and improved system reliability.",
         ],
-        stack: ["Python", "Polars", "Data Ingestion", "Automation Scripts"]
-      }
-    ]
+        stack: ["Java", "Spring Boot"],
+      },
+      {
+        title: "Go & .NET to Java Migration",
+        role: "Senior Software Engineer",
+        period: "Sep 2025 – Present",
+        problem: "Services split across Go and .NET made the platform harder to maintain as one codebase.",
+        approach: [
+          "Migrating Go and .NET applications to Java, owning the full lifecycle.",
+        ],
+        outcomes: [
+          "Moving services onto a single Java stack.",
+        ],
+        stack: ["Java", "Go", ".NET", "Spring Boot"],
+      },
+      {
+        title: "Python Data Processing & Automation",
+        role: "Senior Software Engineer",
+        period: "Sep 2025 – Present",
+        problem: "Recurring data processing tasks needed to be automated.",
+        approach: [
+          "Wrote Python scripts for data processing and automation.",
+        ],
+        outcomes: [
+          "Automated recurring data-processing work.",
+        ],
+        stack: ["Python", "Automation"],
+      },
+    ],
   },
   {
     slug: "archer",
-    name: "Archer (Startup)",
-    role: "Generalist Software Engineer",
-    period: "2021 – 2023",
-    summary: "One of 5 engineers in the entire tech team. Owned development, design decisions, deployment, and scraping pipelines end-to-end.",
+    name: "Archer (via Steeprise Infotech)",
+    role: "Senior Software Engineer",
+    period: "Sep 2024 – Aug 2025",
+    summary:
+      "One of 5 engineers in the entire tech team. Built data-driven REST APIs and financial parsing microservices for a PropTech and real estate platform.",
     projects: [
       {
-        title: "Java Backend Services from Scratch",
-        role: "Core Backend Engineer",
-        period: "2021 – 2022",
-        problem: "The startup needed to launch a robust, scalable backend MVP with extremely limited time and resources.",
+        title: "Financial Data Extraction APIs",
+        role: "Senior Software Engineer",
+        period: "Sep 2024 – Aug 2025",
+        problem: "Financial data had to be extracted automatically from large volumes of unstructured files.",
         approach: [
-          "Designed and built the core Java backend architecture from the ground up.",
-          "Implemented clean, modular services with strict separation of concerns.",
-          "Established robust error handling and logging systems to catch production bugs early."
+          "Built REST APIs with Java Spring Boot and Spring Data JPA for automated financial data extraction.",
+          "Processed large-scale unstructured files with Apache POI.",
         ],
         outcomes: [
-          "Delivered a production-ready backend MVP within 3 months.",
-          "Created a scalable foundation that supported subsequent product iterations without major refactoring.",
-          "Maintained 99.9% uptime during early user onboarding phases."
+          "Automated financial data extraction from large-scale unstructured files.",
         ],
-        stack: ["Java", "Spring Boot", "PostgreSQL", "REST APIs", "System Design"]
+        stack: ["Java", "Spring Boot", "Spring Data JPA", "Apache POI", "REST APIs"],
       },
       {
-        title: "Selenium & Python Scraping Engine",
-        role: "Lead Scraping Engineer",
-        period: "2022 – 2023",
-        problem: "Target websites utilized heavy dynamic rendering and anti-bot measures, causing existing scraping tools to fail.",
+        title: "AI-Assisted Email Parsing",
+        role: "Senior Software Engineer",
+        period: "Sep 2024 – Aug 2025",
+        problem: "Processing incoming emails by hand was slow.",
         approach: [
-          "Built a resilient, distributed scraping pipeline using Python and Selenium.",
-          "Implemented smart rotation of user-agents, proxies, and dynamic wait times to bypass detection.",
-          "Designed robust parsing logic to handle unexpected layout changes gracefully."
+          "Built data automation workflows combining Selenium with OpenAI ChatGPT models for email parsing.",
         ],
         outcomes: [
-          "Achieved a 98% success rate on highly protected target websites.",
-          "Ingested millions of clean records daily to power the core product database.",
-          "Reduced scraping pipeline failures due to layout changes by 80%."
+          "Significantly reduced processing times.",
         ],
-        stack: ["Python", "Selenium", "Web Scraping", "Data Extraction"]
+        stack: ["Selenium", "OpenAI", "ChatGPT", "Automation"],
       },
       {
-        title: "End-to-End Startup DevOps",
-        role: "DevOps & Infrastructure Lead",
-        period: "2021 – 2023",
-        problem: "With no dedicated DevOps team, the startup lacked automated deployment pipelines and infrastructure monitoring.",
+        title: "PostgreSQL Performance & Azure Infrastructure",
+        role: "Senior Software Engineer",
+        period: "Sep 2024 – Aug 2025",
+        problem: "API latency depended on database performance, and client-facing operations needed high availability.",
         approach: [
-          "Containerized all backend and scraping services using Docker.",
-          "Built automated CI/CD pipelines to build, test, and deploy services on every commit.",
-          "Set up lightweight monitoring and alerting systems to notify the team of production issues instantly."
+          "Tuned PostgreSQL queries and transaction management (via DBeaver).",
+          "Deployed and ran the application infrastructure on Azure.",
         ],
         outcomes: [
-          "Reduced deployment times from manual, error-prone hours to a single automated click.",
-          "Enabled the 5-person team to deploy multiple times a day with high confidence.",
-          "Drastically reduced mean-time-to-resolution (MTTR) for production incidents."
+          "Decreased API latency.",
+          "Highly available client-facing operations on Azure.",
         ],
-        stack: ["Docker", "Linux / WSL2", "CI/CD", "Cloud Infrastructure", "Nginx"]
-      }
-    ]
+        stack: ["PostgreSQL", "DBeaver", "Azure"],
+      },
+    ],
   },
   {
     slug: "tcs",
     name: "Tata Consultancy Services (TCS)",
-    role: "Software Engineer",
-    period: "2018 – 2021",
-    summary: "Worked in ML Research and Automation using Python for 2 years, and on large-scale Java enterprise project delivery for 2.6 years.",
+    role: "Junior → Senior Software Developer",
+    period: "Jul 2018 – Dec 2022",
+    summary:
+      "Four and a half years across three client programs: AI research at TCS Research, life sciences at Eli Lilly, and healthcare microservices at Humana.",
     projects: [
       {
-        title: "ML Research & Automation Frameworks",
-        role: "Machine Learning Researcher",
-        period: "2018 – 2020",
-        problem: "Manual testing and verification workflows for ML models were slow, repetitive, and lacked standardized metrics.",
+        title: "Humana — Microservices Migration",
+        role: "Software Developer → Senior Software Developer",
+        period: "May 2020 – Dec 2022",
+        problem: "Legacy monolithic applications needed to scale as independent services.",
         approach: [
-          "Developed custom automation frameworks in Python to evaluate model performance metrics dynamically.",
-          "Researched and implemented optimized data preprocessing pipelines for machine learning inputs.",
-          "Created clean, interactive dashboards to visualize model training progress and feature importance."
+          "Led the migration of legacy monoliths to Spring Boot microservices.",
+          "Built hybrid database integrations across relational SQL and MongoDB, per service needs.",
+          "Designed event-driven messaging on Apache Kafka for high-throughput, asynchronous data streaming.",
+          "Containerized core services with Docker and automated deployments on Google Cloud Platform.",
         ],
         outcomes: [
-          "Reduced manual testing effort by over 70% across multiple research projects.",
-          "Standardized model evaluation metrics, enabling faster and more reliable deployment decisions.",
-          "Published internal research findings on automated model validation techniques."
+          "Moved core healthcare and insurance workloads onto scalable Spring Boot microservices.",
         ],
-        stack: ["Python", "Machine Learning", "Data Preprocessing", "Automation"]
+        stack: ["Java", "Spring Boot", "Kafka", "SQL", "MongoDB", "Docker", "GCP"],
       },
       {
-        title: "Enterprise Java Delivery",
-        role: "Java Enterprise Developer",
-        period: "2020 – 2021",
-        problem: "A major enterprise client required critical feature updates on a massive, legacy Java application under tight compliance deadlines.",
+        title: "Eli Lilly — Life Sciences Applications",
+        role: "Junior Software Developer",
+        period: "Jul 2019 – May 2020",
+        problem: "Critical pharmaceutical applications needed full-stack feature work and better production visibility.",
         approach: [
-          "Collaborated with a large cross-functional team to design and implement compliant Java enterprise features.",
-          "Refactored legacy code blocks to improve performance and adhere to modern security standards.",
-          "Wrote extensive unit and integration tests to guarantee zero regressions in production."
+          "Built features across the stack with Java, Spring Boot, React and Python.",
+          "Customized Spring Boot Actuator for real-time monitoring and health tracking.",
+          "Worked in cross-functional Agile teams with code reviews and TDD.",
         ],
         outcomes: [
-          "Successfully delivered all critical compliance features on time.",
-          "Improved application performance by 20% through targeted refactoring of database queries.",
-          "Maintained a pristine production record with zero regressions introduced."
+          "Reduced incident mean time to resolution.",
         ],
-        stack: ["Java", "Enterprise Systems", "Oracle SQL", "JUnit", "Spring"]
+        stack: ["Java", "Spring Boot", "React", "Python", "Spring Boot Actuator"],
       },
       {
-        title: "Automated Regression Suite",
-        role: "Automation Engineer",
-        period: "2019 – 2020",
-        problem: "Enterprise release cycles were delayed by weeks due to the time required for manual regression testing.",
+        title: "TCS Research — AI for HR & Training",
+        role: "Junior Software Developer",
+        period: "Jul 2018 – Jun 2019",
+        problem: "HR recruitment and trainee skill planning were slow, manual processes.",
         approach: [
-          "Designed and implemented a comprehensive automated regression suite from scratch.",
-          "Integrated the suite directly into the CI/CD pipeline to run automatically on every build.",
-          "Built detailed reporting modules to generate clear, actionable bug reports on failure."
+          "Contributed to critical life sciences applications using a full-stack approach with Java, Spring Boot, React and Python.",
+          "Built an AI-based web application using neural networks (YOLOv3) to speed up recruitment for TCS HR.",
+          "Built an AI-based assessment system that advises trainers which technology to assign each trainee.",
         ],
         outcomes: [
-          "Reduced regression testing times from 2 weeks to under 4 hours.",
-          "Enabled the development team to release updates with significantly higher confidence.",
-          "Caught critical production-blocking bugs early in the release cycle."
+          "Faster recruitment for TCS HR personnel.",
+          "Data-driven technology recommendations for trainee performance.",
         ],
-        stack: ["Python", "Selenium", "Test Automation", "CI/CD"]
-      }
-    ]
-  }
+        stack: ["Python", "Java", "Spring Boot", "React", "Neural Networks", "YOLOv3"],
+      },
+    ],
+  },
 ];
 
 export function getCompanyBySlug(slug: string): CompanyDetail | undefined {

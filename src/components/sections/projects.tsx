@@ -6,10 +6,7 @@ import { AnimatedHeading } from "@/components/ui/animated-heading";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="section-with-numeral" style={{ padding: "6rem 0" }}>
-      <span className="section-numeral" aria-hidden>
-        06
-      </span>
+    <section id="projects" style={{ padding: "6rem 0" }}>
       <div className="container-wide section-content">
         <header style={{ marginBottom: "2rem" }}>
           <p
@@ -22,7 +19,7 @@ export function ProjectsSection() {
               fontFamily: "var(--font-mono)",
             }}
           >
-            06 / RECENT BUILDS
+            RECENT BUILDS
           </p>
           <AnimatedHeading
             as="h2"
@@ -50,7 +47,7 @@ export function ProjectsSection() {
                 padding: "1.5rem",
                 background: "var(--bg-primary)",
               }}
-              className="glass-card"
+              className="glass-card m-card"
             >
               <p style={{ fontSize: "0.74rem", color: "var(--text-faint)", textTransform: "uppercase", fontFamily: "var(--font-mono)" }}>
                 {project.status}

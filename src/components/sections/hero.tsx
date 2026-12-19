@@ -41,8 +41,8 @@ export function Hero({ mode }: HeroProps) {
   const spotlightBackground = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${spotlightX}px ${spotlightY}px, color-mix(in srgb, var(--glow-edge) 70%, transparent), rgba(255,255,255,0.25) 38%, rgba(255,255,255,0.08) 62%, transparent 78%)`;
   const haloBackground = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${spotlightX}px ${spotlightY}px, color-mix(in srgb, var(--text-primary) 22%, transparent), transparent 72%)`;
 
-  const headingMain = mode === "professional" ? "Software Engineer" : "Builder. Athlete.";
-  const headingSub = mode === "professional" ? "& ML Practitioner" : "Perpetual learner.";
+  const headingMain = mode === "professional" ? "Senior Software Engineer" : "Builder. Athlete.";
+  const headingSub = mode === "professional" ? "& Backend Architect" : "Perpetual learner.";
 
   const tags = useMemo(
     () =>
@@ -258,7 +258,7 @@ export function Hero({ mode }: HeroProps) {
               }}
             >
               <Briefcase size={14} />
-              7+ years experience
+              6+ years experience
             </span>
           </motion.div>
 

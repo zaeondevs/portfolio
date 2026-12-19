@@ -18,10 +18,7 @@ export default async function CompanyDetailPage({
   if (!detail) notFound();
 
   return (
-    <section className="section-with-numeral" style={{ padding: "7.5rem 0 5rem" }}>
-      <span className="section-numeral" aria-hidden>
-        02
-      </span>
+    <section style={{ padding: "7.5rem 0 5rem" }}>
       <div className="container-narrow section-content">
         {/* Back Link */}
         <Link
@@ -49,7 +46,7 @@ export default async function CompanyDetailPage({
               letterSpacing: "0.08em",
             }}
           >
-            01 / COMPANY PORTFOLIO
+            COMPANY PORTFOLIO
           </p>
           <AnimatedHeading
             as="h1"
@@ -96,7 +93,7 @@ export default async function CompanyDetailPage({
               marginBottom: "1.5rem",
             }}
           >
-            02 / PROJECT BREAKDOWN
+            PROJECT BREAKDOWN
           </p>
 
           <div style={{ display: "grid", gap: "2.5rem" }}>
@@ -110,7 +107,7 @@ export default async function CompanyDetailPage({
                   background: "var(--bg-primary)",
                   position: "relative",
                 }}
-                className="glass-card"
+                className="glass-card m-card"
               >
                 {/* Project Index Badge */}
                 <div
@@ -182,7 +179,7 @@ export default async function CompanyDetailPage({
                   >
                     The Approach
                   </h3>
-                  <ul style={{ paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
+                  <ul className="bullet-list" style={{ paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
                     {project.approach.map((point) => (
                       <li
                         key={point}
@@ -208,7 +205,7 @@ export default async function CompanyDetailPage({
                   >
                     Key Outcomes
                   </h3>
-                  <ul style={{ paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
+                  <ul className="bullet-list" style={{ paddingLeft: "1.2rem", display: "grid", gap: "0.35rem" }}>
                     {project.outcomes.map((point) => (
                       <li
                         key={point}

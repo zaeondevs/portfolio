@@ -4,10 +4,7 @@ import { AnimatedHeading } from "@/components/ui/animated-heading";
 
 export function Approach() {
   return (
-    <section id="approach" className="section-with-numeral" style={{ padding: "6rem 0" }}>
-      <span className="section-numeral" aria-hidden>
-        04
-      </span>
+    <section id="approach" style={{ padding: "6rem 0" }}>
       <div className="container-wide section-content">
         <p
           style={{
@@ -19,7 +16,7 @@ export function Approach() {
             fontFamily: "var(--font-mono)",
           }}
         >
-          04 / METHOD
+          METHOD
         </p>
         <AnimatedHeading
           as="h2"

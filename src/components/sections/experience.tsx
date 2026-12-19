@@ -1,15 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { CAREER, EDUCATION, SKILLS } from "@/lib/content";
+import { CAREER } from "@/lib/content";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="section-with-numeral" style={{ padding: "6rem 0" }}>
-      <span className="section-numeral" aria-hidden>
-        05
-      </span>
+    <section id="experience" style={{ padding: "6rem 0" }}>
       <div className="container-wide section-content">
         {/* Header */}
         <header style={{ marginBottom: "3rem" }}>
@@ -23,7 +20,7 @@ export function ExperienceSection() {
               fontFamily: "var(--font-mono)",
             }}
           >
-            05 / PROFESSIONAL TIMELINE
+            PROFESSIONAL TIMELINE
           </p>
           <AnimatedHeading
             as="h2"
@@ -61,7 +58,7 @@ export function ExperienceSection() {
                   position: "relative",
                   transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="glass-card"
+                className="glass-card m-card"
               >
                 <div
                   style={{
@@ -106,16 +103,62 @@ export function ExperienceSection() {
                   </span>
                 </div>
 
-                <ul style={{ display: "grid", gap: "0.4rem", marginBottom: "1.5rem", paddingLeft: "1.2rem" }}>
-                  {item.highlights.map((line) => (
-                    <li
-                      key={line}
-                      style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.6 }}
-                    >
-                      {line}
-                    </li>
-                  ))}
-                </ul>
+                {item.highlights.length > 0 && (
+                  <ul className="bullet-list" style={{ display: "grid", gap: "0.4rem", marginBottom: "1.5rem", paddingLeft: "1.2rem" }}>
+                    {item.highlights.map((line) => (
+                      <li
+                        key={line}
+                        style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.6 }}
+                      >
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {item.clients && (
+                  <div style={{ display: "grid", gap: "1.25rem", marginBottom: "1.5rem" }}>
+                    {item.clients.map((client) => (
+                      <div
+                        key={client.name}
+                        className="client-block"
+                        style={{ borderLeft: "2px solid var(--border-strong)", paddingLeft: "1rem" }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "baseline",
+                            gap: "0.8rem",
+                            flexWrap: "wrap",
+                          }}
+                        >
+                          <p style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>
+                            Client: {client.name}
+                          </p>
+                          <span
+                            style={{ fontSize: "0.74rem", fontFamily: "var(--font-mono)", color: "var(--text-faint)" }}
+                          >
+                            {client.period}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontStyle: "italic", marginTop: "0.1rem" }}>
+                          {client.role}
+                        </p>
+                        <ul className="bullet-list" style={{ display: "grid", gap: "0.35rem", marginTop: "0.5rem", paddingLeft: "1.2rem" }}>
+                          {client.points.map((point) => (
+                            <li
+                              key={point}
+                              style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: 1.6 }}
+                            >
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <div
                   style={{
@@ -136,178 +179,26 @@ export function ExperienceSection() {
                     ))}
                   </div>
 
-                  <Link
-                    href={`/experience/${slug}`}
-                    style={{
-                      fontSize: "0.82rem",
-                      fontFamily: "var(--font-mono)",
-                      textDecoration: "none",
-                      color: "var(--text-primary)",
-                      borderBottom: "1px solid var(--text-primary)",
-                      paddingBottom: "0.1rem",
-                      fontWeight: 600,
-                    }}
-                  >
-                    VIEW PROJECTS &rarr;
-                  </Link>
+                  {item.type !== "break" && (
+                    <Link
+                      href={`/experience/${slug}`}
+                      style={{
+                        fontSize: "0.82rem",
+                        fontFamily: "var(--font-mono)",
+                        textDecoration: "none",
+                        color: "var(--text-primary)",
+                        borderBottom: "1px solid var(--text-primary)",
+                        paddingBottom: "0.1rem",
+                        fontWeight: 600,
+                      }}
+                    >
+                      VIEW PROJECTS &rarr;
+                    </Link>
+                  )}
                 </div>
               </article>
             );
           })}
-        </div>
-
-        {/* Thin structural grid line */}
-        <div style={{ margin: "3rem 0" }} className="grid-line-x" />
-
-        {/* Education & Core Stack Split Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
-            gap: "3rem",
-          }}
-        >
-          {/* Education */}
-          <section>
-            <p
-              style={{
-                fontSize: "0.72rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "var(--text-faint)",
-                marginBottom: "1.5rem",
-                fontFamily: "var(--font-mono)",
-              }}
-            >
-              05.1 / ACADEMIC FOUNDATION
-            </p>
-            <div style={{ display: "grid", gap: "1rem" }}>
-              {EDUCATION.map((edu) => (
-                <article
-                  key={`${edu.degree}-${edu.period}`}
-                  style={{
-                    border: "0.5px solid var(--border-default)",
-                    borderRadius: "12px",
-                    padding: "1.5rem",
-                    background: "var(--bg-primary)",
-                  }}
-                  className="glass-card"
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: "0.8rem",
-                      marginBottom: "0.5rem",
-                    }}
-                  >
-                    <p style={{ fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em" }}>
-                      {edu.degree}
-                    </p>
-                    <span
-                      style={{
-                        fontSize: "0.75rem",
-                        fontFamily: "var(--font-mono)",
-                        color: "var(--text-faint)",
-                      }}
-                    >
-                      {edu.period}
-                    </span>
-                  </div>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", fontWeight: 500 }}>
-                    {edu.field}
-                  </p>
-                  <p style={{ fontSize: "0.82rem", color: "var(--text-faint)", marginTop: "0.25rem" }}>
-                    {edu.institution} &bull; {edu.location}
-                  </p>
-                  {edu.note && (
-                    <p
-                      style={{
-                        marginTop: "0.75rem",
-                        fontSize: "0.8rem",
-                        color: "var(--text-secondary)",
-                        fontStyle: "italic",
-                        borderTop: "0.5px solid var(--border-subtle)",
-                        paddingTop: "0.65rem",
-                      }}
-                    >
-                      &ldquo;{edu.note}&rdquo;
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* Core Stack */}
-          <section>
-            <p
-              style={{
-                fontSize: "0.72rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "var(--text-faint)",
-                marginBottom: "1.5rem",
-                fontFamily: "var(--font-mono)",
-              }}
-            >
-              05.2 / TECHNICAL CAPABILITIES
-            </p>
-            <div
-              style={{
-                border: "0.5px solid var(--border-default)",
-                borderRadius: "12px",
-                padding: "1.5rem",
-                background: "var(--bg-primary)",
-                display: "grid",
-                gap: "1.25rem",
-              }}
-              className="glass-card"
-            >
-              {/* Languages */}
-              <div>
-                <p style={{ fontSize: "0.75rem", color: "var(--text-faint)", fontFamily: "var(--font-mono)", marginBottom: "0.5rem" }}>
-                  LANGUAGES
-                </p>
-                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                  {SKILLS.languages.map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Frameworks */}
-              <div>
-                <p style={{ fontSize: "0.75rem", color: "var(--text-faint)", fontFamily: "var(--font-mono)", marginBottom: "0.5rem" }}>
-                  FRAMEWORKS
-                </p>
-                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                  {SKILLS.frameworks.map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Data & DB */}
-              <div>
-                <p style={{ fontSize: "0.75rem", color: "var(--text-faint)", fontFamily: "var(--font-mono)", marginBottom: "0.5rem" }}>
-                  DATA & DATABASES
-                </p>
-                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                  {SKILLS.data.map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
         </div>
       </div>
     </section>

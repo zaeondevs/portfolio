@@ -7,19 +7,55 @@ import { motion, AnimatePresence } from "framer-motion";
 import { META } from "@/lib/content";
 import { Menu, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const navLinks = [
-  { href: "/#about", label: "Home" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#takes", label: "Takes" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#experience", label: "Experience", id: "experience" },
+  { href: "/#education", label: "Education", id: "education" },
+  { href: "/#skills", label: "Skills", id: "skills" },
+  { href: "/#projects", label: "Projects", id: "projects" },
+  { href: "/#takes", label: "Takes", id: "takes" },
 ];
+
+const contactLink = { href: "/#contact", label: "Contact", id: "contact" };
+
+/* navLinks above feed the mobile (hamburger) menu, which keeps every section */
+
+/* Which home-page section is in view, so the nav can mark it */
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const ids = [...navLinks, contactLink].map((l) => l.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -60% 0px", threshold: 0 },
+    );
+    const about = document.getElementById("about");
+    if (about) observer.observe(about);
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [enabled]);
+
+  return enabled ? active : null;
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const isHome = pathname === "/";
+  const onTakes = pathname === "/takes" || pathname.startsWith("/takes/");
+  const activeSection = useActiveSection(isHome);
+  const isActive = (id: string) => activeSection === id;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -34,10 +70,9 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      {/* Slide-in is pure CSS so the bar is visible even if JavaScript fails to load */}
+      <header
+        className="navbar-enter"
         style={{
           position: "fixed",
           top: scrolled ? "12px" : "0px",
@@ -78,32 +113,29 @@ export function Navbar() {
             <span style={{ color: "var(--text-primary)", marginLeft: "2px" }}>.</span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav
-            aria-label="Main navigation"
-            style={{ display: "flex", alignItems: "center", gap: "2rem" }}
-            className="hidden-mobile"
-          >
-            {navLinks.map((link) => (
+          {/* Right side — on the home page the sidebar handles sections, so the bar stays minimal */}
+          <div style={{ display: "flex", alignItems: "center", gap: "1.1rem" }}>
+            <nav aria-label="Main navigation" className="hidden-mobile" style={{ alignItems: "center", gap: "1.6rem" }}>
+              {!isHome && (
+                <Link href="/" className="nav-link nav-link--mono">
+                  Home
+                </Link>
+              )}
               <Link
-                key={link.href}
-                href={link.href}
-                className="nav-link"
-                aria-current={pathname === link.href ? "page" : undefined}
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.78rem",
-                  letterSpacing: "0.02em",
-                  textTransform: "uppercase",
-                }}
+                href="/takes"
+                className="nav-link nav-link--mono"
+                aria-current={onTakes ? "page" : undefined}
               >
-                {link.label}
+                Takes
               </Link>
-            ))}
-          </nav>
-
-          {/* Right side */}
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            </nav>
+            <Link
+              href={contactLink.href}
+              className="nav-cta hidden-mobile"
+              aria-current={isActive(contactLink.id) ? "location" : undefined}
+            >
+              {contactLink.label}
+            </Link>
             {/* Social icons — desktop */}
             <div
               style={{ display: "flex", gap: "0.75rem" }}
@@ -133,6 +165,8 @@ export function Navbar() {
               </a>
             </div>
 
+            <ThemeToggle />
+
             {/* Hamburger */}
             <button
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -153,7 +187,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Mobile menu */}
       <AnimatePresence>
@@ -192,11 +226,19 @@ export function Navbar() {
                   letterSpacing: "0.02em",
                   textTransform: "uppercase",
                 }}
-                aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={isActive(link.id) ? "location" : undefined}
               >
                 {link.label}
               </Link>
             ))}
+            <Link
+              href={contactLink.href}
+              className="nav-cta"
+              onClick={() => setMenuOpen(false)}
+              style={{ alignSelf: "flex-start" }}
+            >
+              {contactLink.label}
+            </Link>
             <div style={{ display: "flex", gap: "1rem", borderTop: "0.5px solid var(--border-subtle)", paddingTop: "1rem" }}>
               <a
                 href={META.github}

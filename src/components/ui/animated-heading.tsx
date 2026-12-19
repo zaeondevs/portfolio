@@ -1,7 +1,4 @@
-"use client";
-
 import type React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 type HeadingTag = "h1" | "h2" | "h3" | "p";
 
@@ -14,8 +11,11 @@ interface AnimatedHeadingProps {
   stagger?: number;
 }
 
-const WORD_EASE = [0.16, 1, 0.3, 1] as const;
-
+/*
+ * Word-by-word reveal driven by a CSS animation (see .reveal-word in globals.css).
+ * CSS runs as soon as the HTML is painted, so the heading never sits blank
+ * while JavaScript loads, and reduced-motion users get the text with no motion.
+ */
 export function AnimatedHeading({
   text,
   as = "h1",
@@ -24,42 +24,21 @@ export function AnimatedHeading({
   delay = 0,
   stagger = 0.055,
 }: Readonly<AnimatedHeadingProps>) {
-  const shouldReduce = useReducedMotion();
   const Tag = as;
   const words = text.split(" ");
 
-  if (shouldReduce) {
-    return (
-      <Tag className={className} style={style}>
-        {text}
-      </Tag>
-    );
-  }
-
   return (
-    <Tag className={className} style={style}>
+    <Tag className={className} style={style} aria-label={text}>
       {words.map((word, index) => (
         <span
           key={`${word}-${index}`}
-          style={{
-            display: "inline-block",
-            overflow: "hidden",
-            marginRight: index === words.length - 1 ? 0 : "0.22em",
-            verticalAlign: "bottom",
-          }}
+          aria-hidden
+          className="reveal-word-mask"
+          style={{ marginRight: index === words.length - 1 ? 0 : "0.22em" }}
         >
-          <motion.span
-            style={{ display: "inline-block", transformOrigin: "50% 100%" }}
-            initial={{ y: "110%", skewY: 3, rotateX: 8, opacity: 0 }}
-            animate={{ y: "0%", skewY: 0, rotateX: 0, opacity: 1 }}
-            transition={{
-              delay: delay + index * stagger,
-              duration: 0.72,
-              ease: WORD_EASE,
-            }}
-          >
+          <span className="reveal-word" style={{ animationDelay: `${delay + index * stagger}s` }}>
             {word}
-          </motion.span>
+          </span>
         </span>
       ))}
     </Tag>

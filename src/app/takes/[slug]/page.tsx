@@ -1,10 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WRITING_TAKES } from "@/lib/content";
+import type { Metadata } from "next";
+import { WRITING_TAKES, META } from "@/lib/content";
+import { TAKES } from "@/lib/takes";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { ReaderSettings } from "@/components/ui/reader-settings";
 
 export function generateStaticParams() {
   return WRITING_TAKES.map((take) => ({ slug: take.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  readonly params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const take = WRITING_TAKES.find((item) => item.slug === slug);
+  return take ? { title: `${take.title} — ${META.name}`, description: take.excerpt } : {};
 }
 
 export default async function TakeDetailPage({
@@ -17,11 +30,12 @@ export default async function TakeDetailPage({
 
   if (!take) notFound();
 
+  const position = TAKES.findIndex((item) => item.slug === slug);
+  const newer = TAKES[position - 1];
+  const older = TAKES[position + 1];
+
   return (
-    <section className="section-with-numeral" style={{ padding: "7.5rem 0 5rem" }}>
-      <span className="section-numeral" aria-hidden>
-        04
-      </span>
+    <section style={{ padding: "7.5rem 0 5rem" }}>
       <div className="container-narrow section-content">
         <Link
           href="/takes"
@@ -61,13 +75,38 @@ export default async function TakeDetailPage({
           <p style={{ marginTop: "0.75rem", color: "var(--text-muted)", lineHeight: 1.7 }}>{take.excerpt}</p>
         </header>
 
-        <article style={{ display: "grid", gap: "1rem" }}>
-          {take.content.map((paragraph) => (
-            <p key={paragraph.slice(0, 36)} style={{ color: "var(--text-secondary)", lineHeight: 1.75, fontSize: "0.95rem" }}>
-              {paragraph}
-            </p>
-          ))}
-        </article>
+        <ReaderSettings>
+          <article className="post-body">
+            {take.content.map((paragraph) => (
+              <p key={paragraph.slice(0, 36)}>{paragraph}</p>
+            ))}
+          </article>
+        </ReaderSettings>
+
+        <nav className="post-pager" aria-label="More posts">
+          {newer ? (
+            <Link href={`/takes/${newer.slug}`} className="post-pager__link">
+              <span className="post-pager__dir">← Newer</span>
+              <span className="post-pager__title">{newer.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {older ? (
+            <Link href={`/takes/${older.slug}`} className="post-pager__link post-pager__link--next">
+              <span className="post-pager__dir">Older →</span>
+              <span className="post-pager__title">{older.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+
+        <div style={{ marginTop: "2rem", textAlign: "center" }}>
+          <Link href="/takes" className="more-link">
+            All writings ({TAKES.length})
+          </Link>
+        </div>
       </div>
     </section>
   );

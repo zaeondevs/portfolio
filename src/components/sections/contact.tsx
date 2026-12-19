@@ -22,6 +22,8 @@ export function ContactSection() {
       href: META.twitter,
       external: true,
       meta: "X / Twitter",
+      /* Disabled for now: shown, but not clickable. Delete this line to re-enable. */
+      disabled: true,
     },
     {
       label: "Email, IYKYK.",
@@ -32,10 +34,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="section-with-numeral" style={{ padding: "6rem 0" }}>
-      <span className="section-numeral" aria-hidden>
-        09
-      </span>
+    <section id="contact" style={{ padding: "6rem 0" }}>
       <div className="container-wide section-content">
         <p
           style={{
@@ -47,7 +46,7 @@ export function ContactSection() {
             fontFamily: "var(--font-mono)",
           }}
         >
-          09 / REACH
+          REACH
         </p>
         <AnimatedHeading
           as="h2"
@@ -62,9 +61,11 @@ export function ContactSection() {
           {contactLinks.map((item, idx) => (
             <a
               key={item.label}
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
+              href={item.disabled ? undefined : item.href}
+              target={item.external && !item.disabled ? "_blank" : undefined}
+              rel={item.external && !item.disabled ? "noopener noreferrer" : undefined}
+              aria-disabled={item.disabled || undefined}
+              className="contact-row"
               style={{
                 display: "grid",
                 gridTemplateColumns: "minmax(0, 1fr) auto",

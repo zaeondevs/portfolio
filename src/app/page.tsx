@@ -1,143 +1,113 @@
 import Link from "next/link";
-import { META, SKILLS } from "@/lib/content";
-import { SystemSchematic } from "@/components/ui/system-schematic";
+import { ArrowRight, MapPin } from "lucide-react";
+import { META } from "@/lib/content";
+import { ArchitectureDiagram } from "@/components/ui/architecture-diagram";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { Beginnings } from "@/components/sections/beginnings";
 import { Trajectory } from "@/components/sections/trajectory";
 import { Approach } from "@/components/sections/approach";
 import { ExperienceSection } from "@/components/sections/experience";
+import { EducationSection } from "@/components/sections/education";
+import { SkillsSection } from "@/components/sections/skills";
 import { ProjectsSection } from "@/components/sections/projects";
 import { WritingsTakes } from "@/components/sections/writings-takes";
 import { Colophon } from "@/components/sections/colophon";
 import { ContactSection } from "@/components/sections/contact";
 
+const HERO_STACK = ["Java", "Spring Boot", "Kafka", "Microservices", "MongoDB", "PostgreSQL", "AWS", "Docker"];
+
 export default function HomePage() {
   return (
     <>
-      {/* 01 / HOME */}
-      <section id="about" className="section-with-numeral" style={{ padding: "7.5rem 0 3.5rem" }}>
-        <span className="section-numeral" aria-hidden>
-          01
-        </span>
+      {/* HOME */}
+      <section id="about" style={{ padding: "7.5rem 0 3.5rem" }}>
         <div className="container-wide section-content">
           <div className="split-hero">
-            {/* Left Column: Content */}
+            {/* Left column: who, what, proof, actions */}
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <p
+                className="hero-fade"
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.55rem",
                   fontSize: "0.74rem",
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "var(--text-faint)",
-                  marginBottom: "0.6rem",
+                  color: "var(--text-muted)",
+                  marginBottom: "1.1rem",
                   fontFamily: "var(--font-mono)",
                 }}
               >
-                {META.title} {"// ARCHITECTURE"}
+                <MapPin size={13} aria-hidden /> {META.location} · 6+ years
               </p>
-              <AnimatedHeading
-                as="h1"
-                text="Clean systems. Focused execution. Long-horizon building."
-                style={{
-                  fontSize: "clamp(2.3rem, 5vw, 4rem)",
-                  fontWeight: 800,
-                  letterSpacing: "-0.03em",
-                  lineHeight: 1.08,
-                  maxWidth: "920px",
-                  color: "var(--text-primary)",
-                }}
-              />
+
+              <AnimatedHeading as="h1" text={META.name} className="hero-name" />
+
               <p
+                className="hero-fade"
                 style={{
-                  marginTop: "1.2rem",
-                  fontSize: "0.95rem",
+                  animationDelay: "0.2s",
+                  marginTop: "1rem",
+                  fontSize: "clamp(1.15rem, 2.2vw, 1.5rem)",
+                  fontWeight: 600,
+                  letterSpacing: "-0.015em",
+                  color: "var(--text-secondary)",
+                }}
+              >
+                {META.title}
+              </p>
+
+              <p
+                className="hero-fade"
+                style={{
+                  animationDelay: "0.3s",
+                  marginTop: "1.1rem",
+                  fontSize: "1.02rem",
                   color: "var(--text-muted)",
-                  maxWidth: "600px",
+                  maxWidth: "560px",
                   lineHeight: 1.65,
                 }}
               >
-                {META.bio}
+                I build Java Spring Boot microservices and Kafka event-driven systems that hold up in
+                production. Currently at <strong style={{ color: "var(--text-primary)", fontWeight: 600 }}>Zinnia</strong>;
+                previously Archer and TCS (Humana, Eli Lilly).
               </p>
 
-              {/* Monospace Manifesto Callout */}
               <div
-                style={{
-                  marginTop: "1.5rem",
-                  padding: "0.85rem 1.1rem",
-                  borderLeft: "2px solid var(--text-primary)",
-                  background: "var(--bg-secondary)",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.78rem",
-                  color: "var(--text-secondary)",
-                  maxWidth: "520px",
-                }}
+                className="hero-fade"
+                style={{ animationDelay: "0.4s", marginTop: "1.4rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}
               >
-                &ldquo;Reliability comes from consistency; consistency comes from clarity.&rdquo;
-              </div>
-
-              {/* Tech Stack Tags */}
-              <div style={{ marginTop: "1.5rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                {[...SKILLS.languages, ...SKILLS.frameworks.slice(0, 3)].map((skill) => (
+                {HERO_STACK.map((skill) => (
                   <span key={skill} className="tag">
                     {skill}
                   </span>
                 ))}
               </div>
 
-              {/* Action Buttons */}
-              <div style={{ marginTop: "2rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
-                <Link
-                  href="#experience"
-                  style={{
-                    textDecoration: "none",
-                    padding: "0.75rem 1.4rem",
-                    borderRadius: "10px",
-                    border: "1px solid var(--text-primary)",
-                    background: "var(--text-primary)",
-                    color: "var(--text-inverse)",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  View Experience
+              <div
+                className="hero-fade"
+                style={{ animationDelay: "0.5s", marginTop: "2rem", display: "flex", gap: "0.7rem", flexWrap: "wrap", alignItems: "center" }}
+              >
+                <Link href="#experience" className="hero-cta hero-cta--primary">
+                  View experience <ArrowRight size={15} aria-hidden />
                 </Link>
-                <Link
-                  href="#projects"
-                  style={{
-                    textDecoration: "none",
-                    padding: "0.75rem 1.4rem",
-                    borderRadius: "10px",
-                    border: "1px solid var(--border-default)",
-                    color: "var(--text-primary)",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  Explore Projects
+                <Link href="#contact" className="hero-cta">
+                  Get in touch
                 </Link>
-                <Link
-                  href="#takes"
-                  style={{
-                    textDecoration: "none",
-                    padding: "0.75rem 1.4rem",
-                    borderRadius: "10px",
-                    border: "1px solid var(--border-default)",
-                    color: "var(--text-primary)",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  Read Takes
-                </Link>
+                <a href={META.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hero-icon-link">
+                  <GithubIcon size={18} />
+                </a>
+                <a href={META.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hero-icon-link">
+                  <LinkedinIcon size={18} />
+                </a>
               </div>
             </div>
 
-            {/* Right Column: High-Fidelity Interactive Schematic */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <SystemSchematic />
+            {/* Right column: the kind of system I build */}
+            <div className="hero-diagram hero-fade" style={{ animationDelay: "0.35s", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <ArchitectureDiagram />
             </div>
           </div>
         </div>
@@ -148,7 +118,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 02 / BEGINNINGS */}
+      {/* BEGINNINGS */}
       <Beginnings />
 
       {/* Thin structural grid line */}
@@ -156,7 +126,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 03 / TRAJECTORY */}
+      {/* TRAJECTORY */}
       <Trajectory />
 
       {/* Thin structural grid line */}
@@ -164,7 +134,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 04 / APPROACH */}
+      {/* APPROACH */}
       <Approach />
 
       {/* Thin structural grid line */}
@@ -172,7 +142,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 05 / EXPERIENCE */}
+      {/* EXPERIENCE */}
       <ExperienceSection />
 
       {/* Thin structural grid line */}
@@ -180,7 +150,23 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 06 / PROJECTS */}
+      {/* EDUCATION */}
+      <EducationSection />
+
+      {/* Thin structural grid line */}
+      <div className="container-wide">
+        <div className="grid-line-x" />
+      </div>
+
+      {/* SKILLS */}
+      <SkillsSection />
+
+      {/* Thin structural grid line */}
+      <div className="container-wide">
+        <div className="grid-line-x" />
+      </div>
+
+      {/* PROJECTS */}
       <ProjectsSection />
 
       {/* Thin structural grid line */}
@@ -188,7 +174,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 07 / TAKES */}
+      {/* TAKES */}
       <WritingsTakes />
 
       {/* Thin structural grid line */}
@@ -196,7 +182,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 08 / COLOPHON */}
+      {/* COLOPHON */}
       <Colophon />
 
       {/* Thin structural grid line */}
@@ -204,7 +190,7 @@ export default function HomePage() {
         <div className="grid-line-x" />
       </div>
 
-      {/* 09 / CONTACT */}
+      {/* CONTACT */}
       <ContactSection />
     </>
   );
