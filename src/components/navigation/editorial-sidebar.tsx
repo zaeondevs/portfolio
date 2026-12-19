@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,6 +21,20 @@ const editorialLinks = [
 export function EditorialSidebar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string>("about");
+  const mobileNavRef = useRef<HTMLElement>(null);
+
+  /* Mobile section bar: slide it sideways so the highlighted section sits in the
+     middle (as far as the ends of the list allow). Only scrolls the bar itself,
+     never the page, and does nothing while the bar is hidden on desktop. */
+  useEffect(() => {
+    const nav = mobileNavRef.current;
+    if (!nav || nav.offsetParent === null) return;
+    const link = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!link) return;
+    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [activeSection]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -98,7 +112,7 @@ export function EditorialSidebar() {
       </aside>
 
       <div className="editorial-mobile-nav">
-        <nav aria-label="Editorial mobile navigation">
+        <nav ref={mobileNavRef} aria-label="Editorial mobile navigation">
           {editorialLinks.map((link) => {
             const isHome = pathname === "/";
             const active = isHome ? activeSection === link.id : false;

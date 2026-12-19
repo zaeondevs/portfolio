@@ -852,12 +852,16 @@ section[id] {
     padding: 1.1rem 1.15rem;
   }
 
-  /* Section bar: fade the right edge to hint that it scrolls */
+  /* Section bar: fade both edges (the active item is kept centred, so items
+     slide off either side). Inline padding keeps the end items unfaded at rest. */
   .editorial-mobile-nav nav {
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    padding-right: 1.5rem;
+    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.5rem), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.5rem), transparent);
+    padding-inline: 1.25rem 1.5rem;
     scrollbar-width: none;
+  }
+  .editorial-mobile-nav {
+    padding-inline: 0; /* the nav's own inline padding lines HOME up with the logo */
   }
   .editorial-mobile-nav nav::-webkit-scrollbar {
     display: none;
